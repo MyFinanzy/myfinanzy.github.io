@@ -1,0 +1,30 @@
+# Minhas Finanças 2.1 — sincronização Supabase
+
+## O que esta versão faz
+- Mantém as funções da versão 2.0: movimentações, contas manuais, cartões, compras parceladas, faturas, relatórios e backup.
+- Mantém as chaves antigas do localStorage para preservar os dados já existentes neste navegador.
+- Adiciona cadastro e login por e-mail e senha com Supabase Auth.
+- Sincroniza os dados financeiros do usuário com a tabela `public.user_finance_data`.
+- Usa RLS: cada usuário só pode ler e alterar a própria linha.
+- O login fica salvo pelo cliente Supabase no navegador.
+
+## Antes de usar
+1. No Supabase, confirme que o SQL da tabela `user_finance_data` foi executado sem erros.
+2. Em Authentication > URL Configuration, configure a Site URL para o endereço publicado do app e adicione esse mesmo endereço em Redirect URLs. Para testar localmente, adicione também `http://localhost:...` correspondente ao servidor local.
+3. Em Authentication > Providers > Email, deixe Email habilitado. Se a confirmação por e-mail estiver ativa, o usuário deverá confirmar o endereço antes de entrar.
+4. Publique todos os arquivos desta pasta em hospedagem HTTPS.
+
+## Primeira entrada e migração dos dados locais
+- Se a conta ainda não tiver dados na nuvem, o conteúdo local deste navegador será enviado para a conta após o login.
+- Se já houver dados na nuvem e também neste navegador, o aplicativo perguntará qual conjunto usar. OK carrega a nuvem; Cancelar mantém os dados locais e os envia para a nuvem. Escolha com atenção.
+- Faça um backup JSON antes de trocar de conta ou dispositivo.
+- A sincronização ocorre após alterações e pode levar cerca de um segundo. Mantenha a conexão com a internet para sincronizar.
+
+## Segurança
+A chave `sb_publishable_` é uma chave pública própria para o navegador. A segurança dos registros depende das políticas RLS. Nunca coloque `service_role`, secret keys, senha do banco ou credenciais bancárias no HTML.
+
+## O que ainda NÃO está conectado
+A sincronização de dados do aplicativo não é uma conexão bancária. A área Open Finance continua como preparação visual; para importar automaticamente contas, saldos, transações e faturas será necessário contratar/configurar um provedor Open Finance e criar uma função segura no backend. Não informe senhas bancárias neste aplicativo.
+
+## APK
+Este pacote é um aplicativo web/PWA, não um APK compilado.
