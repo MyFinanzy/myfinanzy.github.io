@@ -1,30 +1,31 @@
-# Minhas Finanças 2.1 — sincronização Supabase
+MINHAS FINANCAS 2.2 - IMPORTACAO OFX E CSV
 
-## O que esta versão faz
-- Mantém as funções da versão 2.0: movimentações, contas manuais, cartões, compras parceladas, faturas, relatórios e backup.
-- Mantém as chaves antigas do localStorage para preservar os dados já existentes neste navegador.
-- Adiciona cadastro e login por e-mail e senha com Supabase Auth.
-- Sincroniza os dados financeiros do usuário com a tabela `public.user_finance_data`.
-- Usa RLS: cada usuário só pode ler e alterar a própria linha.
-- O login fica salvo pelo cliente Supabase no navegador.
+Esta versão mantém a sincronização Supabase e inclui importação de extratos OFX/CSV.
 
-## Antes de usar
-1. No Supabase, confirme que o SQL da tabela `user_finance_data` foi executado sem erros.
-2. Em Authentication > URL Configuration, configure a Site URL para o endereço publicado do app e adicione esse mesmo endereço em Redirect URLs. Para testar localmente, adicione também `http://localhost:...` correspondente ao servidor local.
-3. Em Authentication > Providers > Email, deixe Email habilitado. Se a confirmação por e-mail estiver ativa, o usuário deverá confirmar o endereço antes de entrar.
-4. Publique todos os arquivos desta pasta em hospedagem HTTPS.
+COMO ATUALIZAR
+1. Faça uma cópia de segurança pelo menu Backup antes de substituir os arquivos.
+2. Extraia todos os arquivos deste ZIP.
+3. Envie/substitua os arquivos do projeto GitHub Pages pelos arquivos desta pasta (index.html, manifest.json e sw.js).
+4. Aguarde a publicação do GitHub Pages e abra o aplicativo com Ctrl+F5.
+5. Entre com a mesma conta Supabase de antes.
 
-## Primeira entrada e migração dos dados locais
-- Se a conta ainda não tiver dados na nuvem, o conteúdo local deste navegador será enviado para a conta após o login.
-- Se já houver dados na nuvem e também neste navegador, o aplicativo perguntará qual conjunto usar. OK carrega a nuvem; Cancelar mantém os dados locais e os envia para a nuvem. Escolha com atenção.
-- Faça um backup JSON antes de trocar de conta ou dispositivo.
-- A sincronização ocorre após alterações e pode levar cerca de um segundo. Mantenha a conexão com a internet para sincronizar.
+COMO IMPORTAR
+1. Baixe o extrato OFX ou CSV no aplicativo/site do seu banco.
+2. No Minhas Finanças, abra Importar extrato.
+3. Selecione a conta (opcional), escolha o arquivo e clique em Ler e importar extrato.
+4. Confira as movimentações e categorias em Movimentações.
 
-## Segurança
-A chave `sb_publishable_` é uma chave pública própria para o navegador. A segurança dos registros depende das políticas RLS. Nunca coloque `service_role`, secret keys, senha do banco ou credenciais bancárias no HTML.
+NOTAS IMPORTANTES
+- O arquivo é processado no navegador; não informe senha bancária.
+- CSV precisa ter cabeçalho e colunas reconhecíveis de data, descrição e valor.
+- A categoria é sugerida automaticamente por palavras na descrição; confira itens ambíguos.
+- Duplicatas com mesma data, descrição, valor e conta são ignoradas.
+- A importação não atualiza automaticamente o saldo cadastrado da conta; as movimentações entram nos relatórios e no saldo mensal.
+- OFX e CSV são exportados pelo banco. Não é uma conexão bancária automática em tempo real.
 
-## O que ainda NÃO está conectado
-A sincronização de dados do aplicativo não é uma conexão bancária. A área Open Finance continua como preparação visual; para importar automaticamente contas, saldos, transações e faturas será necessário contratar/configurar um provedor Open Finance e criar uma função segura no backend. Não informe senhas bancárias neste aplicativo.
 
-## APK
-Este pacote é um aplicativo web/PWA, não um APK compilado.
+ATUALIZAÇÃO 2.2.1
+- Adiciona cadastro central de instituições financeiras (Itaú, Inter, Mercado Pago e outras).
+- A lista é salva junto aos dados sincronizados no Supabase e incluída nos backups.
+- O status permanece “Não conectada” até existir integração oficial real e backend seguro.
+- Importação OFX/CSV e cadastro manual continuam disponíveis.
