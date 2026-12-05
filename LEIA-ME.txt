@@ -1,9 +1,24 @@
-MINHAS FINANÇAS 2.3
+FINANZY 2.3.1 — ATUALIZAÇÃO DE IDENTIDADE E ACESSO
 
-Esta atualização mantém os recursos da versão anterior e acrescenta a área preparatória “Notificações Android”.
+Conteúdo: index.html, manifest.json, sw.js e arquivo SQL de configuração das notificações.
 
-IMPORTANTE: a captura de notificações ainda depende do aplicativo Android auxiliar, que será uma etapa separada. Esta versão web não lê notificações do celular sozinha.
+Novidades desta atualização:
+- Marca e título atualizados para Finanzy.
+- Identidade visual azul-marinho e azul.
+- Cadastro individual gratuito mantido pelo Supabase Auth.
+- Login individual mantido.
+- Recuperação de senha por e-mail adicionada, com formulário para definir a nova senha ao abrir o link.
+- Dados financeiros continuam separados por usuário na tabela user_finance_data.
 
-Para preparar o banco de dados, use o arquivo CONFIGURAR-NOTIFICACOES-SUPABASE.sql no SQL Editor do seu projeto Supabase. Não cole chaves secretas e não compartilhe senhas bancárias.
+INSTALAÇÃO:
+1. Faça backup dos arquivos atuais do repositório.
+2. Extraia este ZIP.
+3. Envie os arquivos para a raiz do repositório GitHub, substituindo os correspondentes.
+4. No Supabase, confira Authentication > URL Configuration.
+5. Adicione a URL https://silviosabinoo.github.io/Controle-Financeiro/ em Redirect URLs, se ainda não estiver cadastrada.
+6. Aguarde o GitHub Pages publicar e abra o aplicativo com Ctrl+F5.
 
-Instalação web: extraia o ZIP e envie os arquivos para a raiz do repositório GitHub, substituindo os arquivos antigos. Preserve seus dados no Supabase. Depois abra o site e pressione Ctrl+F5.
+IMPORTANTE:
+- Esta atualização não ativa conexão bancária automática.
+- O envio do e-mail de recuperação depende das configurações de e-mail do projeto Supabase.
+- Não compartilhe senhas bancárias, service_role ou códigos de autenticação.

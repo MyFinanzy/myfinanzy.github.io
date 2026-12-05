@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#176b45"><meta name="description" content="Gestão financeira pessoal: contas, cartões, faturas e relatórios.">
-<link rel="manifest" href="manifest.json"><title>Minhas Finanças 2.3</title>
+<meta name="theme-color" content="#102A43"><meta name="description" content="Finanzy: sua vida financeira em ordem. Controle contas, cartões, faturas e relatórios.">
+<link rel="manifest" href="manifest.json"><title>Finanzy 2.3.1</title>
 <style>
-:root{--g:#176b45;--g2:#e7f4ec;--red:#c0392b;--ink:#17231d;--muted:#6d7b73;--bg:#f3f7f4;--card:#fff;--line:#e2eae4;--amber:#fff5dc}
+:root{--g:#176b8a;--g2:#e7f2f8;--red:#c0392b;--ink:#142536;--muted:#667887;--bg:#f2f6fa;--card:#fff;--line:#dce6ee;--amber:#fff5dc}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
 .app{display:none;max-width:980px;margin:auto;padding:16px 14px 70px}.app.authed{display:block}
 #authGate{max-width:460px;margin:7vh auto;padding:18px 14px}.auth-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 3px 14px #1231}.auth-card h1{margin:0 0 8px;color:var(--g);font-size:24px}.auth-tabs{display:flex;gap:8px;margin:16px 0}.auth-tabs button{flex:1;border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px;font-weight:700}.auth-tabs button.active{background:var(--g);color:white;border-color:var(--g)}#authStatus{margin-top:12px;min-height:22px;font-size:13px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#syncStatus{font-size:12px;color:var(--muted)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:5px 0 16px}
@@ -29,8 +29,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 <body>
 <section id="authGate">
  <div class="auth-card">
-  <h1>◈ Minhas Finanças</h1>
-  <p class="muted">Entre na sua conta para manter seus dados sincronizados e protegidos.</p>
+  <h1>◈ Finanzy</h1>
+  <p class="muted">Sua vida financeira em ordem. Entre ou crie sua conta gratuita.</p>
   <div class="auth-tabs"><button type="button" id="loginTab" class="active">Entrar</button><button type="button" id="registerTab">Criar conta</button></div>
   <form id="authForm">
    <div id="nameWrap" class="hidden"><label>Seu nome</label><input id="authName" autocomplete="name" maxlength="80" placeholder="Como devemos chamar você?"></div>
@@ -38,11 +38,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
    <label>Senha</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo de 6 caracteres">
    <button class="btn" id="authSubmit" style="width:100%;margin-top:16px">Entrar</button>
   </form>
-  <div id="authStatus" role="status">Conexão segura com Supabase.</div>
+  <button class="btn alt" id="forgotPasswordBtn" type="button" style="width:100%;margin-top:10px">Esqueci minha senha</button>
+  <form id="passwordRecoveryForm" hidden>
+   <label>Nova senha</label><input id="newPassword" type="password" minlength="6" autocomplete="new-password" required placeholder="Mínimo de 6 caracteres">
+   <button class="btn" type="submit" style="width:100%;margin-top:12px">Salvar nova senha</button>
+  </form>
+  <div id="authStatus" role="status">Conexão segura com Finanzy.</div>
  </div>
 </section>
 <main class="app">
-<header class="top"><div class="brand">◈ Minhas Finanças <span class="pill">2.3</span></div><div class="top-right"><span id="syncStatus">Não conectado</span><button class="btn alt" id="logoutBtn" type="button">Sair</button><input class="month" type="month" id="month"></div></header>
+<header class="top"><div class="brand">◈ Finanzy <span class="pill">2.3.1</span></div><div class="top-right"><span id="syncStatus">Não conectado</span><button class="btn alt" id="logoutBtn" type="button">Sair</button><input class="month" type="month" id="month"></div></header>
 <nav id="tabs"><button class="active" data-view="home">Visão geral</button><button data-view="entriesView">Movimentações</button><button data-view="cardsView">Cartões e faturas</button><button data-view="accountsView">Contas</button><button data-view="reportsView">Relatórios</button><button data-view="backupView">Backup</button><button data-view="importView">Importar extrato</button><button data-view="openView">Open Finance</button><button data-view="notifyView">Notificações Android</button></nav>
 
 <section id="home" class="view active">
@@ -86,7 +91,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
  <div id="providerStatus" class="muted">Status: provedor ainda não configurado.</div><div class="actions" style="margin-top:12px"><button class="btn" id="connectBtn">Configurar conexão bancária</button></div>
  <p class="muted" style="font-size:13px">A integração foi preparada para receber a URL de uma função segura. A implementação final exigirá credenciais de um provedor como Pluggy e configuração no backend. Nunca informe senha bancária ou código de autenticação aqui.</p>
  </section></section>
-<div class="foot">Minhas Finanças 2.2.3 · Dados sincronizados na nuvem por usuário · Open Finance depende de integração adicional.</div>
+<div class="foot">Finanzy 2.3.1 · Dados sincronizados individualmente por usuário · Open Finance depende de integração adicional.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -113,7 +118,10 @@ function persist(){saveLocal();render();queueCloudSave();}
 function showAuth(message='Entre ou crie sua conta.'){ $('authGate').classList.remove('hidden');$('authStatus').textContent=message;document.querySelector('.app').classList.remove('authed');}
 function setAuthMode(mode){authMode=mode;const reg=mode==='register';$('loginTab').classList.toggle('active',!reg);$('registerTab').classList.toggle('active',reg);$('nameWrap').classList.toggle('hidden',!reg);$('authSubmit').textContent=reg?'Criar conta':'Entrar';$('authPassword').autocomplete=reg?'new-password':'current-password';$('authStatus').textContent=reg?'Use seu e-mail e crie uma senha com pelo menos 6 caracteres.':'Entre com seu e-mail e senha.';}
 async function enterApp(user){if(currentUser?.id===user.id&&document.querySelector('.app').classList.contains('authed'))return;currentUser=user;isLoadingCloud=true;setSyncStatus('Carregando nuvem…');$('authGate').classList.add('hidden');document.querySelector('.app').classList.add('authed');const {data:row,error}=await supabaseClient.from('user_finance_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error){setSyncStatus('Falha ao carregar nuvem',true);alert('Não foi possível carregar seus dados da nuvem: '+error.message);isLoadingCloud=false;render();return;}if(row&&row.data){if(hasLocalData()){const useCloud=confirm('Encontramos dados salvos na nuvem e também dados neste aparelho.\n\nOK = carregar os dados da nuvem neste aparelho.\nCancelar = manter os dados deste aparelho e substituir os dados da nuvem.\n\nSe não tiver certeza, escolha OK.');if(useCloud){applyState(row.data);setSyncStatus('Dados da nuvem carregados');}else{isLoadingCloud=false;const saved=await saveCloud();isLoadingCloud=true;if(!saved)setSyncStatus('Falha ao enviar dados locais',true);}}else{applyState(row.data);setSyncStatus('Dados da nuvem carregados');}}else{isLoadingCloud=false;await saveCloud();isLoadingCloud=true;}isLoadingCloud=false;render();}
-async function bootAuth(){if(!window.supabase?.createClient){showAuth('Não foi possível carregar a biblioteca Supabase. Verifique sua conexão com a internet.');return;}$('loginTab').onclick=()=>setAuthMode('login');$('registerTab').onclick=()=>setAuthMode('register');$('authForm').onsubmit=async e=>{e.preventDefault();$('authSubmit').disabled=true;$('authStatus').textContent='Aguarde…';const email=$('authEmail').value.trim(),password=$('authPassword').value;let result;if(authMode==='register'){const name=$('authName').value.trim();if(!name){$('authStatus').textContent='Informe seu nome.';$('authSubmit').disabled=false;return;}result=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});}else result=await supabaseClient.auth.signInWithPassword({email,password});$('authSubmit').disabled=false;if(result.error){$('authStatus').textContent='Não foi possível entrar: '+result.error.message;return;}if(authMode==='register'&&!result.data.session){$('authStatus').textContent='Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre.';return;}if(result.data.session)await enterApp(result.data.session.user);};$('logoutBtn').onclick=async()=>{await supabaseClient.auth.signOut();};supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session){enterApp(session.user);}else{currentUser=null;clearTimeout(syncTimer);document.querySelector('.app').classList.remove('authed');showAuth('Você saiu da sua conta.');setSyncStatus('Não conectado');}});const {data:{session},error}=await supabaseClient.auth.getSession();if(error)showAuth('Erro de autenticação: '+error.message);else if(session)await enterApp(session.user);else showAuth();}
+async function bootAuth(){if(!window.supabase?.createClient){showAuth('Não foi possível carregar a biblioteca Supabase. Verifique sua conexão com a internet.');return;}$('loginTab').onclick=()=>setAuthMode('login');$('registerTab').onclick=()=>setAuthMode('register');$('authForm').onsubmit=async e=>{e.preventDefault();$('authSubmit').disabled=true;$('authStatus').textContent='Aguarde…';const email=$('authEmail').value.trim(),password=$('authPassword').value;let result;if(authMode==='register'){const name=$('authName').value.trim();if(!name){$('authStatus').textContent='Informe seu nome.';$('authSubmit').disabled=false;return;}result=await supabaseClient.auth.signUp({email,password,options:{data:{display_name:name}}});}else result=await supabaseClient.auth.signInWithPassword({email,password});$('authSubmit').disabled=false;if(result.error){$('authStatus').textContent='Não foi possível entrar: '+result.error.message;return;}if(authMode==='register'&&!result.data.session){$('authStatus').textContent='Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre.';return;}if(result.data.session)await enterApp(result.data.session.user);};
+$('forgotPasswordBtn').onclick=async()=>{const email=$('authEmail').value.trim();if(!email){$('authStatus').textContent='Informe seu e-mail acima para receber o link de recuperação.';return;}$('forgotPasswordBtn').disabled=true;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});$('forgotPasswordBtn').disabled=false;$('authStatus').textContent=error?'Não foi possível enviar o e-mail: '+error.message:'Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha. Confira também o spam.';};
+$('passwordRecoveryForm').onsubmit=async e=>{e.preventDefault();const password=$('newPassword').value;if(password.length<6){$('authStatus').textContent='A senha precisa ter pelo menos 6 caracteres.';return;}const {error}=await supabaseClient.auth.updateUser({password});if(error){$('authStatus').textContent='Não foi possível atualizar a senha: '+error.message;return;}await supabaseClient.auth.signOut();$('passwordRecoveryForm').hidden=true;$('authForm').hidden=false;$('forgotPasswordBtn').hidden=false;$('authStatus').textContent='Senha alterada com sucesso. Entre com a nova senha.';};
+$('logoutBtn').onclick=async()=>{await supabaseClient.auth.signOut();};supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){currentUser=null;document.querySelector('.app').classList.remove('authed');$('authGate').classList.remove('hidden');$('authForm').hidden=true;$('forgotPasswordBtn').hidden=true;$('passwordRecoveryForm').hidden=false;$('authStatus').textContent='Crie sua nova senha abaixo.';return;}if(session){enterApp(session.user);}else{currentUser=null;clearTimeout(syncTimer);document.querySelector('.app').classList.remove('authed');$('authGate').classList.remove('hidden');$('authForm').hidden=false;$('forgotPasswordBtn').hidden=false;$('passwordRecoveryForm').hidden=true;showAuth('Você saiu da sua conta.');setSyncStatus('Não conectado');}});const {data:{session},error}=await supabaseClient.auth.getSession();if(error)showAuth('Erro de autenticação: '+error.message);else if(session)await enterApp(session.user);else showAuth();}
 
 function days(m){let [y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()}
 function monthAdd(m,n){let [y,mo]=m.split('-').map(Number),d=new Date(y,mo-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
