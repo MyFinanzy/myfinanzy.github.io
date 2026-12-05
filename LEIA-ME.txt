@@ -1,31 +1,23 @@
-MINHAS FINANCAS 2.2 - IMPORTACAO OFX E CSV
+MINHAS FINANÇAS 2.2.2
 
-Esta versão mantém a sincronização Supabase e inclui importação de extratos OFX/CSV.
+Atualização: importação de faturas de cartão de crédito por OFX ou CSV.
 
-COMO ATUALIZAR
-1. Faça uma cópia de segurança pelo menu Backup antes de substituir os arquivos.
-2. Extraia todos os arquivos deste ZIP.
-3. Envie/substitua os arquivos do projeto GitHub Pages pelos arquivos desta pasta (index.html, manifest.json e sw.js).
-4. Aguarde a publicação do GitHub Pages e abra o aplicativo com Ctrl+F5.
-5. Entre com a mesma conta Supabase de antes.
+COMO USAR
+1. Abra Cartões e faturas e confirme que o cartão está cadastrado.
+2. Abra Importar extrato.
+3. Para importar uma fatura, selecione o cartão em “Cartão de crédito”.
+4. Deixe “Conta bancária” sem seleção.
+5. Escolha o arquivo OFX ou CSV baixado no aplicativo/site do banco.
+6. Clique em “Ler e importar extrato”.
+7. Confira as compras na área Cartões e faturas.
 
-COMO IMPORTAR
-1. Baixe o extrato OFX ou CSV no aplicativo/site do seu banco.
-2. No Minhas Finanças, abra Importar extrato.
-3. Selecione a conta (opcional), escolha o arquivo e clique em Ler e importar extrato.
-4. Confira as movimentações e categorias em Movimentações.
+A importação tenta evitar duplicidades comparando cartão, data, descrição e valor.
+Os arquivos são processados no próprio aparelho. O aplicativo não solicita senha bancária.
 
-NOTAS IMPORTANTES
-- O arquivo é processado no navegador; não informe senha bancária.
-- CSV precisa ter cabeçalho e colunas reconhecíveis de data, descrição e valor.
-- A categoria é sugerida automaticamente por palavras na descrição; confira itens ambíguos.
-- Duplicatas com mesma data, descrição, valor e conta são ignoradas.
-- A importação não atualiza automaticamente o saldo cadastrado da conta; as movimentações entram nos relatórios e no saldo mensal.
-- OFX e CSV são exportados pelo banco. Não é uma conexão bancária automática em tempo real.
+Para importar extrato de conta, deixe o cartão sem seleção e escolha opcionalmente uma conta bancária.
 
-
-ATUALIZAÇÃO 2.2.1
-- Adiciona cadastro central de instituições financeiras (Itaú, Inter, Mercado Pago e outras).
-- A lista é salva junto aos dados sincronizados no Supabase e incluída nos backups.
-- O status permanece “Não conectada” até existir integração oficial real e backend seguro.
-- Importação OFX/CSV e cadastro manual continuam disponíveis.
+IMPORTANTE
+- Esta versão não cria conexão bancária automática nem acessa bancos em segundo plano.
+- A disponibilidade de OFX/CSV e o formato dos arquivos variam por instituição.
+- Faça um backup antes de grandes importações.
+- Seus dados continuam sincronizados pela conta Supabase já configurada no aplicativo.
