@@ -1,18 +1,9 @@
-MINHAS FINANÇAS 2.2.3
+MINHAS FINANÇAS 2.3
 
-ATUALIZAÇÕES
-1. Botão “Atualizar movimentações” na aba Movimentações. Ele atualiza a lista e remove duplicidades encontradas entre lançamentos importados anteriormente, preservando os lançamentos manuais.
-2. Prevenção de duplicidades reforçada na importação OFX/CSV, com comparação normalizada de data, descrição, valor, conta e tipo; quando disponível, também considera o identificador externo da transação.
-3. Mantida a importação de faturas OFX/CSV para o cartão selecionado.
+Esta atualização mantém os recursos da versão anterior e acrescenta a área preparatória “Notificações Android”.
 
-IMPORTANTE SOBRE CONEXÃO AUTOMÁTICA
-Esta versão NÃO conecta diretamente a bancos nem busca compras de cartão em segundo plano. Isso exige integração oficial Open Finance, consentimento do cliente, provedor autorizado e backend seguro. O cadastro de um banco no aplicativo não significa que ele esteja conectado. Não informe senhas bancárias, códigos de autenticação ou dados secretos.
+IMPORTANTE: a captura de notificações ainda depende do aplicativo Android auxiliar, que será uma etapa separada. Esta versão web não lê notificações do celular sozinha.
 
-COMO ATUALIZAR
-1. Faça backup pelo menu Backup.
-2. Extraia todos os arquivos deste ZIP.
-3. Envie e substitua os arquivos na raiz do repositório GitHub.
-4. Faça commit das alterações.
-5. Abra o aplicativo e pressione Ctrl+F5.
+Para preparar o banco de dados, use o arquivo CONFIGURAR-NOTIFICACOES-SUPABASE.sql no SQL Editor do seu projeto Supabase. Não cole chaves secretas e não compartilhe senhas bancárias.
 
-Os dados financeiros existentes no Supabase não são apagados por esta atualização. Mesmo assim, mantenha um backup antes de atualizar.
+Instalação web: extraia o ZIP e envie os arquivos para a raiz do repositório GitHub, substituindo os arquivos antigos. Preserve seus dados no Supabase. Depois abra o site e pressione Ctrl+F5.
