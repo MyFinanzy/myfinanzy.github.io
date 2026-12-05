@@ -25,6 +25,26 @@ form{margin-top:10px}form[hidden]{display:none}.list{display:flex;flex-direction
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}.hidden{display:none!important}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.grid3{grid-template-columns:1fr 1fr}.app{padding-left:11px;padding-right:11px}.hero strong{font-size:29px}}
+
+/* Navegação lateral desktop e menu recolhível no celular */
+.brand-wrap{display:flex;align-items:center;gap:11px;min-width:0}
+nav{position:fixed;z-index:40;left:0;top:0;bottom:0;width:232px;display:flex;flex-direction:column;align-items:stretch;gap:8px;overflow-y:auto;overflow-x:hidden;padding:24px 15px;background:linear-gradient(180deg,#101f35,#0b1728);border-right:1px solid var(--line);box-shadow:12px 0 35px #0003}
+nav button{width:100%;text-align:left;white-space:normal;border:1px solid var(--line);background:#122139;color:#dbe7f7;border-radius:12px;padding:12px 13px;font-weight:650;cursor:pointer}
+nav button:hover{background:#172b46;border-color:#263a56}
+nav button.active{background:linear-gradient(110deg,#20b879,#168b70);color:#07182a;border-color:#20b879}
+.app{max-width:none;margin:0 0 0 252px;padding:16px 22px 70px;min-height:100vh}
+.menu-toggle{display:none;border:1px solid var(--line);background:#122139;color:#edf4ff;border-radius:10px;padding:9px 12px;font-size:18px;cursor:pointer}
+.nav-backdrop{display:none}
+@media(max-width:700px){
+ .app{margin-left:0;padding:12px 11px 60px}
+ nav{width:min(82vw,280px);transform:translateX(-105%);transition:transform .22s ease;box-shadow:16px 0 45px #0008}
+ nav.open{transform:translateX(0)}
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+ .nav-backdrop{position:fixed;inset:0;z-index:35;background:#020813a8;border:0}
+ .nav-backdrop.open{display:block}
+ .top{align-items:flex-start}
+ .top-right{justify-content:flex-end}
+}
 </style></head>
 <body>
 <section id="authGate">
@@ -42,8 +62,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
  </div>
 </section>
 <main class="app">
-<header class="top"><div class="brand">◈ Finanzy <span class="pill">2.6</span></div><div class="top-right"><span id="syncStatus">Não conectado</span><button class="btn alt" id="logoutBtn" type="button">Sair</button><input class="month" type="month" id="month"></div></header>
-<nav id="tabs"><button class="active" data-view="home">Visão geral</button><button data-view="entriesView">Movimentações</button><button data-view="cardsView">Cartões e faturas</button><button data-view="accountsView">Contas</button><button data-view="reportsView">Relatórios</button><button data-view="planningView">Metas e orçamento</button><button data-view="backupView">Backup</button><button data-view="importView">Importar extrato</button><button data-view="notifyView">Notificações Android</button></nav>
+<header class="top"><div class="brand-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="brand">◈ Finanzy <span class="pill">2.6</span></div></div><div class="top-right"><span id="syncStatus">Não conectado</span><button class="btn alt" id="logoutBtn" type="button">Sair</button><input class="month" type="month" id="month"></div></header>
+<nav id="tabs"><button data-view="backupView">Backup</button><button data-view="cardsView">Cartões e faturas</button><button data-view="accountsView">Contas</button><button data-view="importView">Importar extrato</button><button data-view="planningView">Metas e orçamento</button><button data-view="entriesView">Movimentações</button><button data-view="notifyView">Notificações Android</button><button data-view="reportsView">Relatórios</button><button class="active" data-view="home">Visão geral</button></nav><button class="nav-backdrop" id="navBackdrop" type="button" aria-label="Fechar menu"></button>
 
 <section id="home" class="view active">
  <section class="card hero"><small>Saldo disponível no mês</small><strong id="balance">R$ 0,00</strong><small id="balanceCaption">Saldo inicial + entradas − saídas</small></section>
@@ -160,7 +180,9 @@ function reportPeriodMonths(){let year=+$('reportYear').value||+(today().slice(0
 function drawReportTrend(rows){let cv=$('reportTrend');if(!cv)return;let w=cv.clientWidth||320,h=220,dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;let ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let max=Math.max(1,...rows.flatMap(r=>[r.inc,r.exp]));let left=8,right=8,top=18,bottom=34,usable=w-left-right,step=usable/Math.max(rows.length,1),bw=Math.min(22,step*.29);ctx.font='10px system-ui';ctx.textAlign='center';rows.forEach((r,i)=>{let cx=left+step*i+step/2;let ih=(r.inc/max)*(h-top-bottom),eh=(r.exp/max)*(h-top-bottom);ctx.fillStyle='#20b879';ctx.fillRect(cx-bw-2,h-bottom-ih,bw,ih);ctx.fillStyle='#d95d68';ctx.fillRect(cx+2,h-bottom-eh,bw,eh);ctx.fillStyle='#a9bad0';ctx.fillText(r.label,cx,h-12)});ctx.fillStyle='#20b879';ctx.fillRect(8,5,9,9);ctx.fillStyle='#cbd7e8';ctx.textAlign='left';ctx.fillText('Entradas',21,14);ctx.fillStyle='#d95d68';ctx.fillRect(91,5,9,9);ctx.fillStyle='#cbd7e8';ctx.fillText('Saídas',104,14);}
 function renderReport(){let months=reportPeriodMonths(),inc=0,exp=0,rows=[],byCategory={};months.forEach(mm=>{let t=totals(mm);inc+=t.inc;exp+=t.exp;rows.push({month:mm,label:mm.slice(5,7)+'/'+mm.slice(0,4),inc:t.inc,exp:t.exp,net:t.inc-t.exp});t.rows.filter(x=>x.type==='saida').forEach(x=>{let cat=x.category|| (x.cardPurchase?'Cartão':x.fixed?'Despesa fixa':'Sem categoria');byCategory[cat]=(byCategory[cat]||0)+(Number(x.amount)||0);});});reportRows=rows;$('reportIncome').textContent=money(inc);$('reportExpense').textContent=money(exp);$('reportNet').textContent=money(inc-exp);$('reportNet').className=inc-exp<0?'negative':'positive';$('reportTable').innerHTML='<table><thead><tr><th>Período</th><th>Entradas</th><th>Saídas</th><th>Resultado</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.label+'</td><td>'+money(r.inc)+'</td><td>'+money(r.exp)+'</td><td class="'+(r.net<0?'negative':'positive')+'">'+money(r.net)+'</td></tr>').join('')+'</tbody></table>';let cats=Object.entries(byCategory).sort((a,b)=>b[1]-a[1]),totalCat=cats.reduce((s,x)=>s+x[1],0);$('reportCategories').innerHTML=cats.length?cats.map(([name,value])=>'<div class="item"><div><b>'+name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</b><small>'+(totalCat?Math.round(value/totalCat*100):0)+'% das saídas</small></div><b class="negative">'+money(value)+'</b></div>').join(''):'<div class="empty">Nenhuma despesa registrada neste período.</div>';drawReportTrend(rows);}
 $('exportReportBtn').onclick=()=>{if(!reportRows.length)renderReport();let lines=[['Período','Entradas (R$)','Saídas (R$)','Resultado (R$)'],...reportRows.map(r=>[r.label,r.inc.toFixed(2),r.exp.toFixed(2),r.net.toFixed(2)])];let csv='\uFEFF'+lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');downloadFinanzyFile('finanzy-relatorio-'+today()+'.csv','text/csv;charset=utf-8;',csv);};
-$('tabs').onclick=e=>{let b=e.target.closest('button[data-view]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));if(b.dataset.view==='reportsView')renderReport()};
+$('tabs').onclick=e=>{let b=e.target.closest('button[data-view]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));if(b.dataset.view==='reportsView')renderReport();$('tabs').classList.remove('open');$('navBackdrop').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')};
+$('menuToggle').onclick=()=>{let open=!$('tabs').classList.contains('open');$('tabs').classList.toggle('open',open);$('navBackdrop').classList.toggle('open',open);$('menuToggle').setAttribute('aria-expanded',String(open));};
+$('navBackdrop').onclick=()=>{$('tabs').classList.remove('open');$('navBackdrop').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')};
 $('month').onchange=()=>{render();if($('reportMode').value==='month')renderReport()};$('reportYear').innerHTML=Array.from({length:8},(_,i)=>{let y=+today().slice(0,4)-5+i;return '<option>'+y+'</option>'}).join('');$('reportYear').value=today().slice(0,4);$('reportMode').onchange=renderReport;$('reportYear').onchange=renderReport;
 $('incomeBtn').onclick=()=>{$('type').value='entrada';$('entryForm').hidden=false};$('expenseBtn').onclick=()=>{$('type').value='saida';$('entryForm').hidden=false};$('cancelEntry').onclick=()=>$('entryForm').hidden=true;
 $('entryForm').onsubmit=e=>{e.preventDefault();let amount=+$('amount').value;if(amount<=0)return alert('Informe um valor válido.');data.push({id:Date.now().toString(),type:$('type').value,amount,description:$('description').value.trim(),date:$('date').value,category:$('category').value,accountId:$('entryAccount').value});$('entryForm').reset();$('date').value=today();$('entryForm').hidden=true;persist()};
