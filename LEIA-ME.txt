@@ -1,27 +1,11 @@
-FINANZY 2.3.1 — ATUALIZAÇÃO DE IDENTIDADE E ACESSO
+FINANZY 2.4 PREMIUM
 
-Conteúdo: index.html, manifest.json, sw.js e arquivo SQL de configuração das notificações.
+Atualização visual e relatórios financeiros.
 
-Novidades desta atualização:
-- Marca e título atualizados para Finanzy.
-- Identidade visual azul-marinho e azul.
-- Cadastro individual gratuito mantido pelo Supabase Auth.
-- Login individual mantido.
-- Recuperação de senha por e-mail adicionada, com formulário para definir a nova senha ao abrir o link.
-- Dados financeiros continuam separados por usuário na tabela user_finance_data.
+1. Extraia todos os arquivos deste ZIP.
+2. Envie/substitua os arquivos para a raiz do repositório GitHub Pages.
+3. Aguarde a publicação e abra o aplicativo com Ctrl+F5.
 
-INSTALAÇÃO:
-1. Faça backup dos arquivos atuais do repositório.
-2. Extraia este ZIP.
-3. Envie os arquivos para a raiz do repositório GitHub, substituindo os correspondentes.
-4. No Supabase, confira Authentication > URL Configuration.
-5. Adicione a URL https://silviosabinoo.github.io/Controle-Financeiro/ em Redirect URLs, se ainda não estiver cadastrada.
-6. Aguarde o GitHub Pages publicar e abra o aplicativo com Ctrl+F5.
+Inclui: identidade Finanzy, tema Premium azul-marinho e verde, relatório anual/mensal, evolução mensal, despesas por categoria e exportação CSV.
 
-IMPORTANTE:
-- Esta atualização não ativa conexão bancária automática.
-- O envio do e-mail de recuperação depende das configurações de e-mail do projeto Supabase.
-- Não compartilhe senhas bancárias, service_role ou códigos de autenticação.
-
-
-VERSAO 2.4 PREMIUM — Atualizacao visual: tema escuro azul-marinho e verde, cartoes com acabamento premium, botoes e campos redesenhados, responsividade para celular e desktop. Esta versao altera a apresentacao visual e preserva a logica existente do aplicativo.
+Mantém a estrutura de dados existente e a autenticação/sincronização Supabase por usuário. Open Finance e captura de notificações Android continuam dependendo das integrações externas descritas no aplicativo.
