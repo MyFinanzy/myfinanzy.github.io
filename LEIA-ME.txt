@@ -1,23 +1,18 @@
-MINHAS FINANÇAS 2.2.2
+MINHAS FINANÇAS 2.2.3
 
-Atualização: importação de faturas de cartão de crédito por OFX ou CSV.
+ATUALIZAÇÕES
+1. Botão “Atualizar movimentações” na aba Movimentações. Ele atualiza a lista e remove duplicidades encontradas entre lançamentos importados anteriormente, preservando os lançamentos manuais.
+2. Prevenção de duplicidades reforçada na importação OFX/CSV, com comparação normalizada de data, descrição, valor, conta e tipo; quando disponível, também considera o identificador externo da transação.
+3. Mantida a importação de faturas OFX/CSV para o cartão selecionado.
 
-COMO USAR
-1. Abra Cartões e faturas e confirme que o cartão está cadastrado.
-2. Abra Importar extrato.
-3. Para importar uma fatura, selecione o cartão em “Cartão de crédito”.
-4. Deixe “Conta bancária” sem seleção.
-5. Escolha o arquivo OFX ou CSV baixado no aplicativo/site do banco.
-6. Clique em “Ler e importar extrato”.
-7. Confira as compras na área Cartões e faturas.
+IMPORTANTE SOBRE CONEXÃO AUTOMÁTICA
+Esta versão NÃO conecta diretamente a bancos nem busca compras de cartão em segundo plano. Isso exige integração oficial Open Finance, consentimento do cliente, provedor autorizado e backend seguro. O cadastro de um banco no aplicativo não significa que ele esteja conectado. Não informe senhas bancárias, códigos de autenticação ou dados secretos.
 
-A importação tenta evitar duplicidades comparando cartão, data, descrição e valor.
-Os arquivos são processados no próprio aparelho. O aplicativo não solicita senha bancária.
+COMO ATUALIZAR
+1. Faça backup pelo menu Backup.
+2. Extraia todos os arquivos deste ZIP.
+3. Envie e substitua os arquivos na raiz do repositório GitHub.
+4. Faça commit das alterações.
+5. Abra o aplicativo e pressione Ctrl+F5.
 
-Para importar extrato de conta, deixe o cartão sem seleção e escolha opcionalmente uma conta bancária.
-
-IMPORTANTE
-- Esta versão não cria conexão bancária automática nem acessa bancos em segundo plano.
-- A disponibilidade de OFX/CSV e o formato dos arquivos variam por instituição.
-- Faça um backup antes de grandes importações.
-- Seus dados continuam sincronizados pela conta Supabase já configurada no aplicativo.
+Os dados financeiros existentes no Supabase não são apagados por esta atualização. Mesmo assim, mantenha um backup antes de atualizar.
