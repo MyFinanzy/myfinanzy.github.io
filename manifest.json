@@ -1,10 +1,9 @@
 {
-  "name": "Finanzy",
+  "name": "Finanzy 2.5 Premium",
   "short_name": "Finanzy",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#091426",
   "theme_color": "#0b1728",
-  "lang": "pt-BR",
-  "icons": []
+  "description": "Sua vida financeira em ordem."
 }
