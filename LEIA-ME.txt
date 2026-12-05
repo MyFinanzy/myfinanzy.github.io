@@ -22,3 +22,6 @@ IMPORTANTE:
 - Esta atualização não ativa conexão bancária automática.
 - O envio do e-mail de recuperação depende das configurações de e-mail do projeto Supabase.
 - Não compartilhe senhas bancárias, service_role ou códigos de autenticação.
+
+
+VERSAO 2.4 PREMIUM — Atualizacao visual: tema escuro azul-marinho e verde, cartoes com acabamento premium, botoes e campos redesenhados, responsividade para celular e desktop. Esta versao altera a apresentacao visual e preserva a logica existente do aplicativo.

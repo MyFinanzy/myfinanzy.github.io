@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102A43"><meta name="description" content="Finanzy: sua vida financeira em ordem. Controle contas, cartões, faturas e relatórios.">
-<link rel="manifest" href="manifest.json"><title>Finanzy 2.3.1</title>
+<link rel="manifest" href="manifest.json"><title>Finanzy 2.4 Premium</title>
 <style>
 :root{--g:#176b8a;--g2:#e7f2f8;--red:#c0392b;--ink:#142536;--muted:#667887;--bg:#f2f6fa;--card:#fff;--line:#dce6ee;--amber:#fff5dc}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -25,6 +25,25 @@ form{margin-top:10px}form[hidden]{display:none}.list{display:flex;flex-direction
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}.hidden{display:none!important}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.grid3{grid-template-columns:1fr 1fr}.app{padding-left:11px;padding-right:11px}.hero strong{font-size:29px}}
+
+/* FINANZY PREMIUM 2.4 — camada visual, sem alterar a lógica financeira */
+:root{--g:#28c98b;--g2:#153d3b;--red:#ff737d;--ink:#edf4f7;--muted:#9aadb9;--bg:#08131f;--card:#122231;--line:#263b4c;--amber:#4a3b1d;color-scheme:dark}
+html{background:#08131f}body{background:radial-gradient(ellipse at 12% -10%,#163c45 0,transparent 38%),radial-gradient(ellipse at 95% 0%,#142c45 0,transparent 32%),#08131f;color:var(--ink);min-height:100vh}
+.app{max-width:1380px;padding:24px 28px 80px}.top{padding:16px 18px;margin:0 0 18px;background:rgba(18,34,49,.88);border:1px solid #294052;border-radius:20px;box-shadow:0 14px 36px #0004;backdrop-filter:blur(14px)}
+.brand{color:#55e0ad;font-size:26px;letter-spacing:-.7px}.pill{background:#183e3c;color:#70e8bb}.month{background:#0c1b29;border-color:#31495c;color:#edf4f7}
+nav#tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin:0 0 20px;background:#0d1c2a;border:1px solid #24394a;border-radius:17px;box-shadow:0 8px 24px #0003}
+nav#tabs button{background:transparent;color:#b5c5cf;border:1px solid transparent;border-radius:11px;padding:11px 14px;transition:.18s;font-size:13px}
+nav#tabs button:hover{background:#193044;color:#fff}nav#tabs button.active{background:linear-gradient(135deg,#1c9b75,#176b66);border-color:#35c99a;color:#fff;box-shadow:0 5px 16px #1c9b7544}
+.card,.stat{background:linear-gradient(145deg,#172b3b,#102131);border:1px solid #2a4153;border-radius:19px;box-shadow:0 12px 28px #0003;color:var(--ink)}
+.card{padding:20px;margin:14px 0}.hero{background:radial-gradient(circle at 85% 20%,#2d987a55,transparent 30%),linear-gradient(125deg,#123d3c,#102d3b 65%,#14273d);border:1px solid #2d806c;position:relative;overflow:hidden}.hero small{color:#c3e9dd}.hero strong{font-size:clamp(32px,4vw,46px);letter-spacing:-1.2px;color:#fff}
+.stats{gap:13px}.stat{padding:17px}.stat small{color:#9fb2bf}.stat b{font-size:clamp(18px,2vw,23px);color:#f1f7f8}.positive{color:#54dda9!important}.negative{color:#ff8188!important}
+h2{color:#f2f7f9;font-size:18px;letter-spacing:-.25px}h3{color:#dce8ed}.muted,label,th{color:#9aadb9}.btn{background:linear-gradient(135deg,#20a879,#167a70);color:#fff;border:1px solid #37bd91;box-shadow:0 5px 13px #0002;transition:transform .16s,filter .16s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.alt{background:#172d3e;color:#75e1b7;border:1px solid #34745f;box-shadow:none}.btn.danger{background:#40252c;color:#ff9aa0;border:1px solid #74434a}
+input,select,textarea{background:#0b1a28;color:#edf4f7;border:1px solid #30495b;border-radius:11px}input:focus,select:focus,textarea:focus{outline:2px solid #2bbd8d55;border-color:#36c99a}input::placeholder,textarea::placeholder{color:#708795}
+.item{background:#102333;border-color:#2b4152;border-radius:13px;color:#edf4f7}.item:hover{border-color:#3c806e}.notice{background:#40361e;color:#f5d88e;border:1px solid #66552c}.notice.red{background:#40252c;color:#ffb0b5;border-color:#70414a}.bar{background:#263c4a}.bar span{background:linear-gradient(90deg,#1b9b73,#53e0ae)}.bar.red span{background:#e46b75}
+td,th{border-color:#2a4051}th{color:#a6bac5}.auth-card{background:linear-gradient(145deg,#172d3e,#0e1e2c);border:1px solid #2d485a;border-radius:23px;box-shadow:0 24px 65px #0007;color:#edf4f7}.auth-card h1{color:#55e0ad;font-size:29px}.auth-tabs button{background:#0d1c29;color:#b8c8d0;border-color:#304657}.auth-tabs button.active{background:#177e68;color:#fff;border-color:#36c99a}.auth-card p{color:#a8bac5}#authStatus{color:#9aadb9}.foot{color:#8399a7}
+@media(min-width:900px){.app{padding-top:26px}nav#tabs{position:sticky;top:8px;z-index:5;backdrop-filter:blur(12px)}}
+@media(max-width:700px){.app{padding:10px 10px 60px}.top{padding:13px;border-radius:15px}.brand{font-size:22px}nav#tabs{flex-wrap:nowrap;overflow-x:auto;border-radius:13px;padding:7px}nav#tabs button{flex:0 0 auto;padding:10px 12px}.card{padding:15px;border-radius:16px}.stats{gap:8px}.stat{padding:12px}.hero strong{font-size:29px}}
+
 </style></head>
 <body>
 <section id="authGate">
@@ -47,7 +66,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
  </div>
 </section>
 <main class="app">
-<header class="top"><div class="brand">◈ Finanzy <span class="pill">2.3.1</span></div><div class="top-right"><span id="syncStatus">Não conectado</span><button class="btn alt" id="logoutBtn" type="button">Sair</button><input class="month" type="month" id="month"></div></header>
+<header class="top"><div class="brand">◈ Finanzy <span class="pill">2.4 Premium</span></div><div class="top-right"><span id="syncStatus">Não conectado</span><button class="btn alt" id="logoutBtn" type="button">Sair</button><input class="month" type="month" id="month"></div></header>
 <nav id="tabs"><button class="active" data-view="home">Visão geral</button><button data-view="entriesView">Movimentações</button><button data-view="cardsView">Cartões e faturas</button><button data-view="accountsView">Contas</button><button data-view="reportsView">Relatórios</button><button data-view="backupView">Backup</button><button data-view="importView">Importar extrato</button><button data-view="openView">Open Finance</button><button data-view="notifyView">Notificações Android</button></nav>
 
 <section id="home" class="view active">
