@@ -1,9 +1,9 @@
 {
-  "name": "Finanzy 2.5 Premium",
+  "name": "Finanzy 2.6",
   "short_name": "Finanzy",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#091426",
   "theme_color": "#0b1728",
-  "description": "Sua vida financeira em ordem."
+  "description": "Gestão financeira, cartões, faturas e parcelas previstas."
 }
