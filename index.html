@@ -118,7 +118,7 @@ nav button.active{background:linear-gradient(110deg,#20b879,#168b70);color:#0718
 const SUPABASE_URL="https://qyjjnleuwuenbgifhilr.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_urYukSHDLeT1ywyb4foFuA_FUAcqi7c";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,authMode="login",syncTimer=null,isLoadingCloud=false,cloudChannel=null,lastCloudSnapshot="",notificationPollTimer=null,activeStoragePrefix="";
+let currentUser=null,authMode="login",syncTimer=null,isLoadingCloud=false,cloudChannel=null,lastCloudSnapshot="",notificationPollTimer=null,notificationSyncPromise=null,activeStoragePrefix="";
 const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 function downloadFinanzyFile(filename,mime,content){if(window.FinanzyAndroid?.saveTextFile){window.FinanzyAndroid.saveTextFile(filename,mime,String(content));return;}const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);}
 const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -238,7 +238,49 @@ $('forgotPasswordBtn').onclick=async()=>{let email=$('authEmail').value.trim();i
 $('month').addEventListener('change',()=>render());
 
 function isCommercialNotification(n){const app=normalizeText(n?.institution||'');const description=normalizeText(n?.description||'');if(app==='org.thunderdog.challegram')return true;return /\b(promocao|promocoes|cupom|oferta|ofertas|desconto|frete gratis|compre agora|ate [0-9]{1,2}x sem juros|por apenas)\b/.test(description);}
-async function syncAndroidNotifications(silent=false){const status=$('notificationStatus');if(!currentUser)return;if(!silent)status.textContent='Buscando movimentações Android…';const {data:rows,error}=await supabaseClient.from('bank_notification_transactions').select('id,fingerprint,institution,occurred_at,description,amount,transaction_type,status').eq('user_id',currentUser.id).in('status',['pending','imported']).order('occurred_at',{ascending:true}).limit(500);if(error){if(!silent)status.textContent='Não foi possível consultar notificações: '+error.message;else console.error('Falha ao consultar notificações Android:',error);return;}let added=0,dupes=0;const pendingToMark=[];for(const n of (rows||[])){if(isCommercialNotification(n)){continue;}if(data.some(x=>notificationDuplicate(x,n))){dupes++;}else{data.push({id:'android-'+n.id,type:n.transaction_type==='entrada'?'entrada':'saida',amount:Number(n.amount),description:String(n.description||'Notificação Android').slice(0,120),date:String(n.occurred_at||'').slice(0,10)||today(),category:guessCategory(n.description||'',n.transaction_type),imported:true,notificationKey:n.fingerprint,notificationOccurredAt:n.occurred_at||'',sourceApp:n.institution||'Android'});added++;}if(n.status==='pending')pendingToMark.push(n);}if(added){saveLocal();render();const saved=await saveCloud();if(!saved){if(!silent)status.textContent='Movimentações mantidas no aparelho; aguardando sincronização com a nuvem.';return;}}for(const n of pendingToMark){const {error:updateError}=await supabaseClient.from('bank_notification_transactions').update({status:'imported'}).eq('id',n.id).eq('user_id',currentUser.id);if(updateError){if(!silent)status.textContent='Movimentações sincronizadas, mas uma notificação ainda aguarda confirmação: '+updateError.message;else console.error('Falha ao confirmar notificação importada:',updateError);return;}}if(!silent)status.textContent=`Concluído: ${added} lançamento(s) recebido(s), ${dupes} duplicado(s) ignorado(s).`;}
+async function syncAndroidNotifications(silent=false){
+ if(!currentUser)return;
+ if(notificationSyncPromise)return notificationSyncPromise;
+ notificationSyncPromise=(async()=>{
+  const status=$('notificationStatus');
+  if(!silent&&status)status.textContent='Buscando movimentações Android…';
+  const userId=currentUser.id;
+  const {data:rows,error}=await supabaseClient.from('bank_notification_transactions').select('id,fingerprint,institution,occurred_at,description,amount,transaction_type,status').eq('user_id',userId).in('status',['pending','imported']).order('occurred_at',{ascending:true}).limit(500);
+  if(error){if(!silent&&status)status.textContent='Não foi possível consultar notificações: '+error.message;else console.error('Falha ao consultar notificações Android:',error);return false;}
+  let added=0,dupes=0;
+  const pendingToMark=[];
+  for(const n of (rows||[])){
+   if(isCommercialNotification(n))continue;
+   if(data.some(x=>notificationDuplicate(x,n)))dupes++;
+   else{
+    data.push({id:'android-'+n.id,type:n.transaction_type==='entrada'?'entrada':'saida',amount:Number(n.amount),description:String(n.description||'Notificação Android').slice(0,120),date:String(n.occurred_at||'').slice(0,10)||today(),category:guessCategory(n.description||'',n.transaction_type),imported:true,notificationKey:n.fingerprint,notificationOccurredAt:n.occurred_at||'',sourceApp:n.institution||'Android'});
+    added++;
+   }
+   if(n.status==='pending')pendingToMark.push(n);
+  }
+  if(added){
+   saveLocal();
+   render();
+   const saved=await saveCloud();
+   if(!saved){
+    if(!silent&&status)status.textContent='Movimentações mantidas no aparelho; aguardando sincronização com a nuvem.';
+    return false;
+   }
+  }
+  for(const n of pendingToMark){
+   const {error:updateError}=await supabaseClient.from('bank_notification_transactions').update({status:'imported'}).eq('id',n.id).eq('user_id',userId).eq('status','pending');
+   if(updateError){
+    if(!silent&&status)status.textContent='Movimentações sincronizadas, mas uma notificação ainda aguarda confirmação: '+updateError.message;
+    else console.error('Falha ao confirmar notificação importada:',updateError);
+    return false;
+   }
+  }
+  if(!silent&&status)status.textContent='Concluído: '+added+' lançamento(s) recebido(s), '+dupes+' duplicado(s) ignorado(s).';
+  return true;
+ })();
+ try{return await notificationSyncPromise;}
+ finally{notificationSyncPromise=null;}
+}
 function updateAndroidPermissionUI(){const controls=$('androidNativeControls');if(!controls)return;const native=!!window.FinanzyAndroid;if(!native){controls.classList.add('hidden');return;}controls.classList.remove('hidden');const consent=$('androidNotificationConsent');consent.checked=!!window.FinanzyAndroid.hasNotificationConsent();const enabled=!!window.FinanzyAndroid.hasNotificationAccess();$('androidPermissionStatus').textContent=enabled&&consent.checked?'Acesso autorizado. O auxiliar poderá enviar movimentações reconhecidas.':!consent.checked?'Marque a autorização para permitir a captura.':'Falta ativar o acesso especial do Finanzy nas configurações do Android.';}
 $('androidNotificationConsent').onchange=e=>{if(window.FinanzyAndroid){window.FinanzyAndroid.setNotificationConsent(!!e.target.checked);updateAndroidPermissionUI();}};
 $('androidAuthorizeBtn').onclick=()=>{if(!window.FinanzyAndroid)return;if(!window.FinanzyAndroid.hasNotificationConsent()){alert('Marque primeiro a autorização de leitura das notificações.');return;}window.FinanzyAndroid.openNotificationSettings();};
